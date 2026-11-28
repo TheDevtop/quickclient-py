@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quickclient"
+version = "1.0.0"
+description = "Client for the Quicktable REST API"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.8"
+
+[tool.setuptools]
+py-modules = ["quickclient"]
