@@ -91,12 +91,15 @@ class Client:
 		return self._post("values", cells=cells)["values"]
 
 	def query(self, table, prefix=None, start=None, end=None, where=None,
-			select=None, limit=None, reverse=None, agg=None, column=None):
+			select=None, limit=None, reverse=None, keys=None, agg=None,
+			column=None):
 		res = self._post("query", table=table, prefix=prefix,
 			**{"from": start, "to": end}, where=where, select=select,
-			limit=limit, reverse=reverse, agg=agg, column=column)
+			limit=limit, reverse=reverse, keys=keys, agg=agg, column=column)
 		if agg is not None:
 			return res["value"]
+		if keys is True:
+			return res["keys"]
 		return res["rows"]
 
 	def batch(self, ops):
