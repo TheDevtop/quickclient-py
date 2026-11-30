@@ -1,6 +1,6 @@
 # Quicktable client (Python)
 
-Client for the [Quicktable REST API](https://github.com/TheDevtop/quicktable/blob/v1.1.0/docs/rest.md).
+Client for the [Quicktable REST API](https://github.com/TheDevtop/quicktable/blob/v2.0.0/docs/rest.md).
 Standard library only.
 
 ## Install
@@ -50,6 +50,7 @@ c.query("users", where=[qc.where("age", ">=", 18)], select=["name"])
 c.query("events", start="2026-11-26", end="2026-11-27", reverse=True, limit=10)
 c.query("users", where=[qc.where("email", "missing")], keys=True)
 c.query("orders", agg="avg", column="total")
+c.query("orders", agg="mode", column="status")   # most frequent value
 ```
 
 `start` and `end` map to the API's `from` and `to`.
